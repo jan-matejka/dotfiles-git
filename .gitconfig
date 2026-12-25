@@ -35,7 +35,7 @@
     # make a WIP commit
     wip = "commit -a -m wip"
 
-    cl = "!f() { url=\"$1\"; name=$(basename \"$url\" .git); branch=$(git ls-remote --symref \"$url\" HEAD | head -1 | cut -f1 | sed 's#^ref: refs/heads/##'); git clone \"$url\" \"$name/$branch\"; }; f"
+    cl = "!gytr cl"
     co         = checkout
 
     # TODO: run git-lg1 after git-co and git-rebase
@@ -54,14 +54,15 @@
     f          = fetch -p
 
     fpsh       = push --force-with-lease
-    ft = ci -t ft
+    ft = "!gytr ft"
     fu = "!f() { opts=; c=; for x in \"$@\"; do case \"$x\" in -*) opts=\"${opts:+$opts }$x\" ;; *) c=\"$x\" ;; esac; done; git commit $opts --fixup=\"$c\"; }; f"
     # fu is POSIX sh.
-    fx = ci -t fx
+    fx = "!gytr fx"
 
     hr = reset --hard
 
     # body
+    l = "!gytr log"
     lb         = log --pretty=%B
     lg         = log --show-signature --show-notes=* --stat --graph --color --no-abbrev-commit --decorate=full --pretty=fuller -50
 
@@ -84,9 +85,9 @@
     ra = rebase --abort
     rb = "!f() { git bb; git rebase \"$@\"; }; f"
     rc = rebase --continue
-    rf = ci -t rf
+    rf = "!gytr rf"
     rs = rebase --skip
-    td = ci -t td
+    td = "!gytr td"
 
     root = rev-parse --show-toplevel
 
